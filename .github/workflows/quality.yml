@@ -1,0 +1,15 @@
+name: Plugin QA
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    uses: danielk-am/wp-plugin-qa/.github/workflows/plugin-qa.yml@main
+    with:
+      slug: inline-order-editor-for-woocommerce
+      main-file: inline-order-editor-for-woocommerce.php
+      woo: true
