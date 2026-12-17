@@ -1,0 +1,28 @@
+name: Plugin QA
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    uses: danielk-am/wp-plugin-qa/.github/workflows/static.yml@main
+    with:
+      slug: inline-order-editor-for-woocommerce
+      main-file: inline-order-editor-for-woocommerce.php
+      woo: true
+  runtime:
+    needs: static
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - hpos: 'yes'
+          - hpos: 'no'
+    uses: danielk-am/wp-plugin-qa/.github/workflows/runtime.yml@main
+    with:
+      slug: inline-order-editor-for-woocommerce
+      woo: true
+      hpos: ${{ matrix.hpos }}
