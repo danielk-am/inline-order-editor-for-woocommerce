@@ -3,7 +3,7 @@ Contributors: danielkam1
 Donate link: https://danielk.am/tip/
 Tags: woocommerce, phone orders, manual orders, edit order, order items
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.3
 License: GPLv2 or later
